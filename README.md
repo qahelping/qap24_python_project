@@ -4,18 +4,35 @@
 
 ## Быстрый старт
 
+### 1. Создайте и активируйте виртуальное окружение
+
 ```bash
 cd /Users/elenayanushevskaya/QAP/qap24_python_project
 python3.14 --version
 python3.14 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt pytest-playwright
+```
+
+### 2. Установите зависимости Python
+
+В активированном окружении выполните:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install pytest-playwright
+```
+
+Из `requirements.txt` устанавливаются pytest, Playwright, Ruff и pre-commit. Плагин `pytest-playwright` устанавливается отдельно и добавляет фикстуру `page` для браузерных тестов.
+
+### 3. Установите Chromium для Playwright
+
+```bash
 python -m playwright install chromium
 ```
 
 ## Настройка Ruff и pre-commit
 
-Ruff и pre-commit устанавливаются из `requirements.txt` на шаге быстрого старта. После установки зависимостей один раз подключите Git-хук в локальной копии репозитория.
+После установки зависимостей Python один раз подключите Git-хук в локальной копии репозитория.
 
 ```bash
 python -m pre_commit install
