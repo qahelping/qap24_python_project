@@ -1,0 +1,35 @@
+# Автоматическое определение текстовых файлов
+* text=auto eol=lf
+
+# Python
+*.py text eol=lf
+
+# Конфигурационные файлы
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.txt text eol=lf
+
+# Документация
+*.md text eol=lf
+
+# Скрипты
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Изображения
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+
+# Документы и архивы
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.zip binary

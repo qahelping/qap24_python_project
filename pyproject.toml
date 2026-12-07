@@ -1,0 +1,33 @@
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    "build",
+    "dist",
+    "allure-results",
+    "allure-report",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # Ошибки стиля PEP 8
+    "W",    # Предупреждения PEP 8
+    "F",    # Pyflakes: потенциальные ошибки
+    "I",    # Сортировка импортов
+    "B",    # Потенциальные баги
+    "UP",   # Современный синтаксис Python
+    "N",    # Соглашения об именовании
+    "SIM",  # Упрощение кода
+    "PT",   # Правила написания pytest-тестов
+]
+
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
