@@ -1,53 +1,49 @@
+import pytest
+
+
 def sum_var(a, b):
-    if isinstance(a, int) or isinstance(b, int) or isinstance(a, float) or isinstance(b, float):
+    if isinstance(a, (int, float)) or isinstance(b, (int, float)):
         return a + b
     return "ERROR"
 
 
-# сумма правильная - регрессионна/смоук
-# тип данных которые передаются
-# пустые значение в переменных
-# целые числа, дробные, смешаннный
-# не больше 2х чисел
-# на выходе должно быть число
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [
+        (2, 3, 5),
+        (0.3, 0.0, 0.3),
+        pytest.param(0, 0, 0, marks=pytest.mark.only),
+    ],
+    ids=["integers", "floats", "zeros"],
+)
+def test_positive_sum_var(a, b, expected):
+    assert sum_var(a, b) == expected
 
 
-def test_sum_var():
-    assert sum_var(2, 3) == 5
+@pytest.mark.parametrize(
+    ("a", "b"),
+    [
+        ("1", "2"),
+        ([2], [3]),
+        ({"param": 2}, {"param": 3}),
+        pytest.param("", "", marks=pytest.mark.only),
+    ],
+    ids=["strings", "lists", "dictionaries", "empty-strings"],
+)
+def test_negative_sum_var(a, b):
+    assert sum_var(a, b) == "ERROR"
 
 
-def test_sum_var_str_negative():
-    assert sum_var(str(2), str(3)) == "ERROR"
-
-
-def test_sum_var_lst_negative():
-    assert sum_var([2], [3]) == "ERROR"
-
-
-def test_sum_var_dict_negative():
-    assert sum_var({"param": 2}, {"param": 3}) == "ERROR"
-
-
-def test_sum_var_blank_all_negative():
-    assert sum_var("", "") == "ERROR"
-
-
+@pytest.mark.only
 def test_sum_var_blank_only_one_negative():
+    """Пример из практикума: смешанные типы выявляют ошибку в условии sum_var."""
     assert sum_var("", 5) == "ERROR"
 
 
-def test_sum_var_0_negative():
-    assert sum_var(0, 0) == 0
+class TestSumContract:
+    def test_requires_two_arguments(self):
+        with pytest.raises(TypeError):
+            sum_var(0.3, 0.0, 0.0)
 
-
-def test_sum_float_negative():
-    assert sum_var(0.3, 0.0) == 0.3
-
-
-def test_sum_more_than_2_negative():
-    assert sum_var(0.3, 0.0, 0.0) == 0.3
-
-
-def test_sum_should_be_int_negative():
-    result = sum_var(0.3, 0.0)
-    assert isinstance(result, float)
+    def test_float_result(self):
+        assert isinstance(sum_var(0.3, 0.0), float)

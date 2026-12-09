@@ -16,3 +16,4 @@ ruff==0.17.6
 virtualenv==21.15.14
 
 playwright
+Faker==40.69.0

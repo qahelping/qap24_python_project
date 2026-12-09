@@ -33,3 +33,5 @@ screenshots/
 
 # Logs
 *.log
+/materials/lecture/
+/materials/_lecture/
